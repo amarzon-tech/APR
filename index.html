@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>APR Calculator (UACR/UPCR)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      background-color: #f4faff;
+      color: #222;
+    }
+    h1 {
+      color: #005577;
+    }
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    input {
+      width: 300px;
+      padding: 0.5rem;
+      font-size: 1rem;
+      margin-top: 0.2rem;
+    }
+    button {
+      margin-top: 1.5rem;
+      padding: 0.6rem 1.2rem;
+      background-color: #0077aa;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      background: #e0f7fa;
+      padding: 1rem;
+      border-left: 5px solid #00796b;
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Albumin-to-Protein Ratio (APR) Calculator</h1>
+
+  <label for="uacr">UACR (mg/g):</label>
+  <input type="number" id="uacr" placeholder="e.g. 300" />
+
+  <label for="upcr">UPCR (mg/g):</label>
+  <input type="number" id="upcr" placeholder="e.g. 600" />
+
+  <button onclick="calculateAPR()">Calculate APR</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateAPR() {
+      const uacr = parseFloat(document.getElementById('uacr').value);
+      const upcr = parseFloat(document.getElementById('upcr').value);
+      const resultDiv = document.getElementById('result');
+
+      if (isNaN(uacr) || isNaN(upcr) || upcr === 0) {
+        resultDiv.innerHTML = "⚠️ Please enter valid numeric values (UPCR must not be zero).";
+        return;
+      }
+
+      const apr = uacr / upcr;
+      let interpretation = "";
+
+      if (apr > 0.5) {
+        interpretation = "Likely <strong>glomerular</strong> proteinuria (APR > 0.5): consistent with diseases like diabetic nephropathy or FSGS.";
+      } else {
+        interpretation = "Likely <strong>non-glomerular</strong> proteinuria (APR < 0.5): suggests tubular, overflow, or mixed source.";
+      }
+
+      resultDiv.innerHTML = `
+        <strong>APR (UACR / UPCR):</strong> ${apr.toFixed(2)}<br>
+        <strong>Interpretation:</strong> ${interpretation}
+      `;
+    }
+  </script>
+
+</body>
+</html>
